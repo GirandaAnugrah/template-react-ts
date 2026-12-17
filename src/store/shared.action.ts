@@ -1,13 +1,13 @@
 import { ThunkActionType } from "@src/typings/redux";
 import { setIsAuth, setLoadingInitial } from "./shared.slice";
-import customHistory from "@src/lib/utils/history";
+import router from "@src/router/router";
 
 export const handleInitialLoad = (): ThunkActionType => async (dispatch) => {
   try {
     dispatch(setLoadingInitial(true));
 
     dispatch(setIsAuth(true));
-    customHistory.push("/");
+    await router.navigate("/");
   } catch (error) {
     console.log("ERROR: ", error);
   } finally {
